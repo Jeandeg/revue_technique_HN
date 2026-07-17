@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Organigramme — Casâme / Happynest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF1F0;
+    --paper:#FFFFFF;
+    --ink:#1B2430;
+    --sub:#5B6673;
+    --line:#D7DCE0;
+    --kazam:#1E3A5F;
+    --kazam-bg:#E9EEF4;
+    --happynest:#3F6B4F;
+    --happynest-bg:#E9F1EB;
+    --immo:#9A6A1E;
+    --immo-bg:#F5EEE0;
+    --habitant:#6B4C7A;
+    --habitant-bg:#EFE8F2;
+    --flow:#B34B3C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    padding:40px 24px 80px;
+  }
+  .wrap{max-width:1180px; margin:0 auto;}
+  header{margin-bottom:36px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--sub); margin-bottom:8px;
+  }
+  h1{font-size:28px; margin:0 0 6px; font-weight:700; letter-spacing:-.01em;}
+  .sub{color:var(--sub); font-size:14.5px; max-width:760px; line-height:1.5;}
+
+  h2.section-title{
+    font-size:15px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--sub); font-weight:600; margin:48px 0 16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h2.section-title::after{content:""; flex:1; height:1px; background:var(--line);}
+
+  /* ---------- ENJEUX ---------- */
+  .stakes{
+    background:#fff; border:1px solid var(--line); border-left:4px solid var(--flow);
+    border-radius:10px; padding:18px 20px; margin-bottom:8px;
+  }
+  .stakes-title{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--flow); font-weight:600; margin-bottom:12px;
+  }
+  .stakes-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .stake{display:flex; gap:10px; align-items:flex-start; font-size:12.8px; line-height:1.45;}
+  .stake-ico{font-size:16px; line-height:1;}
+  .stake b{display:block; font-size:12.8px; font-weight:700; margin-bottom:2px;}
+
+  /* ---------- ENTITES ---------- */
+  .entities{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:16px 16px 14px; position:relative; overflow:hidden;
+  }
+  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px;}
+  .card.kazam::before{background:var(--kazam);}
+  .card.happynest::before{background:var(--happynest);}
+  .card.immo::before{background:var(--immo);}
+  .card.indep::before{background:var(--immo); opacity:.55;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.06em;
+    text-transform:uppercase; font-weight:600; padding:2px 7px; border-radius:4px; display:inline-block; margin-bottom:8px;
+  }
+  .kazam .tag{background:var(--kazam-bg); color:var(--kazam);}
+  .happynest .tag{background:var(--happynest-bg); color:var(--happynest);}
+  .immo .tag{background:var(--immo-bg); color:var(--immo);}
+  .indep .tag{background:var(--immo-bg); color:var(--immo);}
+  .card h3{margin:0 0 4px; font-size:16px; font-weight:700;}
+  .card .obj{font-size:12px; color:var(--sub); margin-bottom:10px; line-height:1.4;}
+  .gov{font-size:12.5px; line-height:1.55;}
+  .gov b{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--sub); font-weight:600; margin-top:8px;}
+  .gov b:first-child{margin-top:0;}
+  .pres{
+    margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);
+    font-size:12.5px;
+  }
+  .pres .who{font-weight:700;}
+  .note{font-size:11px; color:var(--sub); font-style:italic; margin-top:4px;}
+
+  .link-row{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sub);
+    margin:6px 0 -2px;
+  }
+  .link-row .arrow{color:var(--kazam); font-weight:600;}
+
+  /* ---------- GOUVERNANCE CROISEE ---------- */
+  .cross{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:14px 18px; margin-top:16px; font-size:13px; color:var(--ink);
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .cross .ico{font-size:16px;}
+  .cross b{color:var(--kazam);}
+
+  /* ---------- FLUX PAR PHASE ---------- */
+  .phase{
+    background:var(--paper); border:1px solid var(--line); border-radius:12px;
+    padding:20px 22px; margin-bottom:18px;
+  }
+  .phase-head{display:flex; align-items:baseline; gap:10px; margin-bottom:14px;}
+  .phase-num{
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:13px;
+    color:#fff; background:var(--flow); border-radius:6px; padding:2px 8px;
+  }
+  .phase-head h3{margin:0; font-size:16px; font-weight:700;}
+  .phase-head span.when{font-size:12px; color:var(--sub);}
+
+  .flux{
+    display:grid; grid-template-columns:180px 28px 180px 1fr; align-items:center;
+    gap:10px; padding:10px 0; border-top:1px solid var(--line);
+  }
+  .flux:first-of-type{border-top:none;}
+  .node{
+    font-size:12.5px; font-weight:600; padding:7px 10px; border-radius:7px; text-align:center;
+    line-height:1.3;
+  }
+  .node.kazam{background:var(--kazam-bg); color:var(--kazam);}
+  .node.happynest{background:var(--happynest-bg); color:var(--happynest);}
+  .node.immo{background:var(--immo-bg); color:var(--immo);}
+  .node.habitant{background:var(--habitant-bg); color:var(--habitant);}
+  .fx-arrow{color:var(--flow); font-size:18px; text-align:center;}
+  .desc{font-size:12.8px; line-height:1.45;}
+  .desc .amount{
+    font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--flow);
+  }
+  .desc .fisc{
+    display:block; margin-top:3px; font-size:11px; color:var(--sub); font-style:italic;
+  }
+
+  /* ---------- LEGENDE ---------- */
+  .legend{display:flex; gap:22px; flex-wrap:wrap; font-size:12px; color:var(--sub); margin-top:10px;}
+  .legend .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:middle;}
+
+  footer{margin-top:50px; font-size:11.5px; color:var(--sub); border-top:1px solid var(--line); padding-top:16px; line-height:1.6;}
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .phase, .card, .cross, .stakes{break-inside:avoid;}
+  }
+  @media (max-width:900px){
+    .entities{grid-template-columns:1fr 1fr;}
+    .stakes-grid{grid-template-columns:1fr;}
+    .flux{grid-template-columns:1fr; text-align:left;}
+    .fx-arrow{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Support de travail — Réunion comptable fiscaliste</div>
+    <h1>Casâme / Happynest — Structures, gouvernances &amp; flux</h1>
+    <div class="sub">Vue d'ensemble des quatre entités de l'écosystème, de leurs organes de gouvernance respectifs et des flux financiers et contractuels qui les relient, du développement (CAPEX) à la vie sociale des habitants.</div>
+  </header>
+
+  <!-- ============ ENJEUX ============ -->
+  <div class="stakes">
+    <div class="stakes-title">Objectifs pour la réunion</div>
+    <div class="stakes-grid">
+      <div class="stake">
+        <span class="stake-ico">🎗️</span>
+        <div><b>Dons &amp; reçus fiscaux</b>Préserver la capacité de Happynest à recevoir des dons de fondations et à délivrer des reçus fiscaux.</div>
+      </div>
+      <div class="stake">
+        <span class="stake-ico">🧾</span>
+        <div><b>TVA — participation vie partagée</b>Éviter l'assujettissement à la TVA de la participation au projet de vie sociale et partagée (200 €/mois/habitant).</div>
+      </div>
+      <div class="stake">
+        <span class="stake-ico">🔗</span>
+        <div><b>Mandats croisés</b>Conserver au maximum les mêmes personnes dans les gouvernances de Casâme et de Happynest.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ENTITES ============ -->
+  <h2 class="section-title">Les quatre structures</h2>
+  <div class="entities">
+
+    <div class="card kazam">
+      <span class="tag">SAS commerciale</span>
+      <h3>Casâme</h3>
+      <div class="obj">Maîtrise d'ouvrage déléguée (MOD) &amp; développement de logiciels</div>
+      <div class="gov">
+        <b>Associés</b>
+        Jean de Guerre (personne physique) · Famille Scholler (personne morale) · Grégoire Scholler <i>(via une personne morale)</i>
+        <b>Investisseurs</b>
+        + 3 autres investisseurs
+        <b>Conseil de surveillance (4 membres)</b>
+        Grégoire Scholler <i>(en personne physique)</i> + 3 autres membres
+      </div>
+      <div class="pres">
+        <span class="who">Jean de Guerre</span> — Président-Directeur Général
+        <div class="note">Organise les CS et y est invité (sans en être nécessairement membre votant)</div>
+      </div>
+    </div>
+
+    <div class="card happynest">
+      <span class="tag">Association loi 1901</span>
+      <h3>Happynest</h3>
+      <div class="obj">Habitat partagé pour personnes en situation de fragilité psychique — <b>gestion désintéressée</b> à préserver</div>
+      <div class="gov">
+        <b>Conseil d'administration</b>
+        Jean de Guerre · Marie Villanova · Cécile Samoy · Grégoire Scholler <i>(en personne physique)</i> · Dr Garcette
+      </div>
+      <div class="pres">
+        <span class="who">Jean de Guerre</span> — Président de l'association
+        <div class="note">Le CA accompagne la gestion ; objectif : maintien du cadre fiscal désintéressé</div>
+      </div>
+    </div>
+
+    <div class="card immo">
+      <span class="tag">SAS — filiale à 100%</span>
+      <h3>Happy House</h3>
+      <div class="obj">Détention et portage d'immobilier (un projet)</div>
+      <div class="gov">
+        <b>Actionnariat</b>
+        Détenue à 100% par Casâme
+      </div>
+      <div class="pres">
+        <span class="who">Casâme (personne morale)</span> — Présidente
+      </div>
+    </div>
+
+    <div class="card indep">
+      <span class="tag">SPV par projet</span>
+      <h3>Investisseurs immobiliers indépendants</h3>
+      <div class="obj">Structures ad hoc, une par projet, hors groupe Casâme</div>
+      <div class="gov">
+        <b>Actionnariat</b>
+        Investisseurs tiers indépendants
+      </div>
+      <div class="pres">
+        <span class="who">Font appel à Casâme</span> en prestataire MOD pour développer l'immobilier au service de Happynest
+      </div>
+    </div>
+  </div>
+
+  <div class="link-row"><span>Casâme</span><span class="arrow">— détient 100% —▶</span><span>Happy House</span></div>
+
+  <div class="cross">
+    <span class="ico">🔗</span>
+    <div><b>Gouvernance croisée :</b> Jean de Guerre est Président de Casâme (SAS commerciale) <i>et</i> Président de Happynest (association). Grégoire Scholler est investisseur de Casâme <i>via une personne morale</i>, et siège <i>en personne physique</i> au Conseil de surveillance de Casâme <i>et</i> au Conseil d'administration de Happynest.</div>
+  </div>
+
+  <!-- ============ FLUX ============ -->
+  <h2 class="section-title">Les flux, par phase</h2>
+
+  <div class="phase">
+    <div class="phase-head">
+      <span class="phase-num">Phase 1</span>
+      <h3>Développement — constitution du CAPEX</h3>
+      <span class="when">avant livraison du bien</span>
+    </div>
+
+    <div class="flux">
+      <div class="node kazam">Casâme</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node immo">Happy House / Investisseur indépendant</div>
+      <div class="desc">Prestations de <b>maîtrise d'ouvrage déléguée</b> facturées par Casâme à la structure porteuse du projet.
+        <span class="amount">Intégré au CAPEX</span>
+      </div>
+    </div>
+
+    <div class="flux">
+      <div class="node happynest">Happynest</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node immo">Happy House / Investisseur indépendant</div>
+      <div class="desc">Prestations de <b>précommercialisation</b> facturées par l'association à l'investisseur, avant livraison du projet.
+        <span class="amount">Intégré au CAPEX</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <span class="phase-num">Phase 2</span>
+      <h3>Exploitation — bien livré</h3>
+      <span class="when">bail entre le propriétaire et Happynest</span>
+    </div>
+
+    <div class="flux">
+      <div class="node happynest">Happynest</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node immo">Happy House / Investisseur indépendant</div>
+      <div class="desc"><b>Loyer</b> versé par Happynest, locataire principal, au propriétaire du bien dans le cadre du bail.</div>
+    </div>
+
+    <div class="flux">
+      <div class="node immo">Happy House / Investisseur indépendant</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node happynest">Happynest</div>
+      <div class="desc">Contrat de <b>gestion technique du bâtiment</b> signé entre le propriétaire et l'association.
+        <span class="amount">4% des loyers reversés à Happynest</span>
+      </div>
+    </div>
+
+    <div class="flux">
+      <div class="node habitant">Marie Villanova</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node kazam">Casâme et/ou Happynest</div>
+      <div class="desc">À partir de <b>septembre</b>, Marie Villanova va commencer à facturer des <b>prestations de services</b> à Casâme et/ou à Happynest.
+        <span class="fisc">À terme, un contrat de travail avec l'une ou l'autre structure est envisagé — jugé prématuré à ce stade</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <span class="phase-num">Phase 3</span>
+      <h3>Vie sociale — sous-location aux habitants</h3>
+      <span class="when">colocation, format loi 1989</span>
+    </div>
+
+    <div class="flux">
+      <div class="node habitant">Habitants</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node happynest">Happynest</div>
+      <div class="desc"><b>Loyer</b> de logement meublé (loi du 6 juillet 1989), sous-location en colocation.</div>
+    </div>
+
+    <div class="flux">
+      <div class="node habitant">Habitants</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node happynest">Happynest</div>
+      <div class="desc"><b>Participation au projet de vie sociale et partagée</b>, animé par une salariée de l'association.
+        <span class="amount">200 €/mois/habitant</span>
+      </div>
+    </div>
+
+    <div class="flux">
+      <div class="node habitant">Habitants</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node happynest">Happynest</div>
+      <div class="desc"><b>Pot commun courses</b>, versé par chaque colocataire dans un fonds en <b>gestion mandatée</b> par l'association.
+        <span class="amount">200 €/mois/habitant</span>
+        <span class="fisc">Argent des colocataires, suivi à l'euro l'euro — ne relève pas d'une prestation</span>
+      </div>
+    </div>
+
+    <div class="flux">
+      <div class="node habitant">Habitants</div>
+      <div class="fx-arrow">▶</div>
+      <div class="node happynest">Happynest</div>
+      <div class="desc"><b>Charges locatives</b> payées par chaque colocataire à l'association.</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:var(--kazam)"></span>Casâme (commercial)</span>
+    <span><span class="dot" style="background:var(--happynest)"></span>Happynest (association)</span>
+    <span><span class="dot" style="background:var(--immo)"></span>Structures immobilières (Happy House / SPV indépendantes)</span>
+    <span><span class="dot" style="background:var(--habitant)"></span>Habitants / colocataires</span>
+  </div>
+
+  <footer>
+    Document de travail préparé pour clarifier l'articulation entre les structures commerciales, la structure immobilière et l'association, et servir de base à l'échange avec le comptable fiscaliste sur : la capacité de Happynest à délivrer des reçus fiscaux et recevoir des dons de fondations, l'assujettissement à la TVA de la participation au projet de vie partagée, les mandats croisés entre Casâme et Happynest, le traitement du pot commun, et la situation de Marie Villanova (prestations vs. contrat de travail).
+  </footer>
+
+</div>
+</body>
+</html>
